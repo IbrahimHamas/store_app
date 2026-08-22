@@ -1,32 +1,23 @@
-import 'package:bloc/bloc.dart';
-import 'package:dio/dio.dart';
-import 'package:meta/meta.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:store_app/features/home/data/models/product_model.dart';
+import 'package:store_app/features/home/data/repo/products_repository.dart';
 
 part 'products_state.dart';
 
 class ProductsCubit extends Cubit<ProductsState> {
-  final Dio dio;
-  ProductsCubit({required this.dio}) : super(ProductsInitial());
+  final ProductsRepository productsRepository;
+
+  ProductsCubit(this.productsRepository) : super(ProductsInitial());
 
   Future<void> getProducts() async {
     emit(ProductsLoading());
 
-    try {
-      final res = await dio.get("https://dummyjson.com/products");
+    final result = await productsRepository.getProducts();
 
-      List data = res.data["products"];
-
-      List<ProductModel> products = [];
-
-      products.clear();
-
-      products = data.map((e) => ProductModel.fromJson(e)).toList();
-      emit(ProductsSuccess(products: products));
-    } on DioException catch (e) {
-      emit(ProductsFailure(message: e.toString()));
-    } catch (e) {
-      emit(ProductsFailure(message: e.toString()));
-    }
+    result.fold(
+      (failure) => emit(ProductsFailure(message: failure)),
+      (products) => emit(ProductsSuccess(products: products)),
+    );
   }
 }

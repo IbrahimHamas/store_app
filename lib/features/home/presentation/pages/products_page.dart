@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:store_app/features/home/data/repo/products_repository.dart';
 import 'package:store_app/features/home/presentation/cubit/products_cubit.dart';
 import 'package:store_app/features/home/presentation/widgets/product_item.dart';
 
@@ -23,7 +24,8 @@ class _ProductsPageState extends State<ProductsPage> {
         centerTitle: true,
       ),
       body: BlocProvider(
-        create: (context) => ProductsCubit(dio: Dio())..getProducts(),
+        create: (context) =>
+            ProductsCubit(ProductsRepository(Dio()))..getProducts(),
         child: BlocBuilder<ProductsCubit, ProductsState>(
           builder: (context, state) {
             if (state is ProductsLoading) {

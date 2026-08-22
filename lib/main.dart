@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:store_app/core/routing/app_router.dart';
 import 'package:store_app/core/routing/routes.dart';
 import 'package:store_app/features/home/presentation/pages/products_page.dart';
-import 'package:store_app/features/login/views/login_screen.dart';
+import 'package:store_app/features/login/presentation/views/login_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
